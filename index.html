@@ -61,7 +61,7 @@ button.plain { font: inherit; font-size: 0.9rem; color: var(--ink); background: 
 
 #tip { position: fixed; pointer-events: none; background: var(--surface); color: var(--ink);
   border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; font-size: 0.85rem;
-  box-shadow: 0 4px 16px rgba(0,0,0,0.14); display: none; z-index: 5; max-width: 260px; }
+  box-shadow: 0 4px 16px rgba(0,0,0,0.14); display: none; z-index: 5; max-width: 300px; }
 #tip b { display: block; }
 
 /* inputs */
@@ -77,6 +77,24 @@ td input { width: 4.6em; font: inherit; text-align: right; color: var(--ink); ba
 .src { font-size: 0.8rem; color: var(--ink2); margin: 4px 0 10px; }
 .tablewrap { overflow-x: auto; }
 footer { color: var(--ink2); font-size: 0.82rem; text-align: center; margin-top: 30px; }
+
+/* dot plot on a log scale */
+.dots { margin: 18px 0 4px; }
+.dots .row, .dots .axisrow { display: grid; grid-template-columns: 11em 1fr 7em; column-gap: 12px; align-items: center; }
+.dots .row { min-height: 38px; }
+.dots .row:hover { background: var(--wash); }
+.dots .name { font-size: 0.92rem; text-align: right; line-height: 1.15; }
+.dots .when { color: var(--ink2); font-size: 0.78rem; }
+.dots .plot { position: relative; align-self: stretch; }
+.dots .gl { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--grid); }
+.dots .range { position: absolute; top: 50%; height: 2px; margin-top: -1px; background: var(--bar); opacity: 0.6; border-radius: 1px; }
+.dots .dot { position: absolute; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--bar); box-shadow: 0 0 0 2px var(--surface); }
+.dots .val { font-size: 0.88rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.dots .axisrow { height: 26px; color: var(--ink2); font-size: 0.78rem; }
+.dots .tick { position: absolute; top: 6px; transform: translateX(-50%); white-space: nowrap; }
+.dots .legend { color: var(--ink2); font-size: 0.8rem; margin: 10px 0 0; }
+@media (max-width: 560px) { .dots .row, .dots .axisrow { grid-template-columns: 7.5em 1fr 5.5em; column-gap: 8px; } .dots .name { font-size: 0.8rem; } }
+td.txt, th.txt { text-align: left; }
 </style>
 </head>
 <body>
@@ -99,6 +117,8 @@ footer { color: var(--ink2); font-size: 0.82rem; text-align: center; margin-top:
   <section><h2 id="t-what_heading"></h2><p id="t-what_text"></p><div class="bars" id="c-what"></div></section>
   <section><h2 id="t-feel_heading"></h2><p id="t-feel_text"></p><div class="tiles" id="c-feel"></div></section>
   <section><h2 id="t-ages_heading"></h2><p id="t-ages_text"></p><div class="bars" id="c-ages"></div></section>
+  <section><h2 id="t-projects_heading"></h2><p id="t-projects_text"></p><div class="dots" id="c-projects"></div>
+    <details><summary>The arithmetic for each project</summary><div class="tablewrap" id="projects-table"></div></details></section>
   <section><h2 id="t-method_heading"></h2><p id="t-method_text"></p></section>
   <section>
     <h2 id="t-tinker_heading"></h2><p id="t-tinker_text"></p>
@@ -243,7 +263,38 @@ document.addEventListener("mousemove", ev => {
   tip.style.top = (ev.clientY + 14) + "px";
 });
 
-buildInputs(); render();
+/* ---------- projects: dot plot on a log scale ---------- */
+function hoursShort(h) {
+  return h >= 1e9 ? (h / 1e9).toFixed(h >= 1e10 ? 0 : 1).replace(/\.0$/, "") + " billion h" : (h / 1e6).toFixed(0) + " million h";
+}
+function renderProjects() {
+  const P = D.projects, lo = 6, hi = 10;
+  const x = h => ((Math.log10(h) - lo) / (hi - lo) * 100).toFixed(2) + "%";
+  const total = compute("central").total;
+  const rows = P.projects.map(p => ({...p, hours: p.person_years * p.hours_per_year})).sort((a, b) => b.hours - a.hours);
+  const grid = [6, 7, 8, 9, 10].map(e => `<div class="gl" style="left:${x(10 ** e)}"></div>`).join("");
+  let html = "";
+  for (const p of rows) {
+    const mins = p.hours / P.world_population_today * 60;
+    const minsTxt = mins >= 1 ? mins.toFixed(0) + " minutes" : (mins * 60).toFixed(0) + " seconds";
+    const tip = `<b>${p.name}</b>${hoursShort(p.hours)} (range ${hoursShort(p.low)} to ${hoursShort(p.high)})<br>` +
+      `${p.person_years.toLocaleString("en-GB")} person-years of work<br>${minsTxt} of everyone's time today<br>` +
+      `1 part in ${Math.round(total / p.hours / (total / p.hours >= 1e9 ? 1e9 : 1e6)).toLocaleString("en-GB")} ${total / p.hours >= 1e9 ? "billion" : "million"} of human experience<br><br>${p.note}`;
+    html += `<div class="row" data-tip="${tip.replace(/"/g, "&quot;")}"><div class="name">${p.name}<div class="when">${p.when}</div></div>
+      <div class="plot">${grid}<div class="range" style="left:${x(p.low)};width:calc(${x(p.high)} - ${x(p.low)})"></div><div class="dot" style="left:${x(p.hours)}"></div></div>
+      <div class="val">${hoursShort(p.hours)}</div></div>`;
+  }
+  html += `<div class="axisrow"><div></div><div class="plot">` +
+    [[6, "1 million"], [7, "10 million"], [8, "100 million"], [9, "1 billion"], [10, "10 billion"]]
+      .map(([e, t]) => `<span class="tick" style="left:${x(10 ** e)}">${t}</span>`).join("") + `</div><div></div></div>
+    <p class="legend">Working hours, on a scale where each step is ten times the last. The dot is our estimate and the line its plausible range.</p>`;
+  $("c-projects").innerHTML = html;
+  $("projects-table").innerHTML = `<table><tr><th class="txt">Project</th><th>Person-years</th><th>Hours a year</th><th>Hours</th><th class="txt">How</th></tr>` +
+    rows.map(p => `<tr><td class="txt">${p.name}</td><td>${p.person_years.toLocaleString("en-GB")}</td><td>${p.hours_per_year.toLocaleString("en-GB")}</td>
+      <td>${hoursShort(p.hours).replace(" h", "")}</td><td class="txt">${p.basis}<br><span class="src">${p.sources.map(s => s.replace(/(https?:\/\/\S+)/, '<a href="$1">link</a>')).join(" · ")}</span></td></tr>`).join("") + "</table>";
+}
+
+buildInputs(); render(); renderProjects();
 </script>
 </body>
 </html>

@@ -293,6 +293,189 @@ window.DATA = {
   "method_heading": "How we worked it out",
   "method_text": "We added up the world’s population over time and got about 2.0 trillion person-years. We used population estimates from Our World in Data from 10,000 BCE onwards. With no earlier data, we assumed steady growth from 100,000 people 300,000 years ago to 4.5 million by 10,000 BCE. We estimated a 24-hour day for infants, children and everyone aged 13 and over in each of four kinds of society. For days before 1900, we relied on a few studies of living foragers and farmers. We used modern time-use surveys and matched our modern day to the 2023 study ‘The global human day’ by Fajzel and colleagues. We applied modern rates for crying, laughing and sex to all of history.",
   "tinker_heading": "Try your own estimates",
-  "tinker_text": "We guessed several of the inputs. You can change any of them in the full list below and watch the page update."
+  "tinker_text": "We guessed several of the inputs. You can change any of them in the full list below and watch the page update.",
+  "projects_heading": "What it took",
+  "projects_text": "Apollo took about 3 billion hours, a thousand times the roughly 3 million we spent on the first Oxford English Dictionary. Even Apollo accounts for less than one part in five million of our total, which counts all 24 hours of each day. Wikipedia, the Manhattan Project, the Great Pyramid, the Panama Canal and the International Space Station each took between 300 and 750 million hours. For the 8.3 billion of us alive today, Apollo equals about 22 minutes each and Wikipedia’s 300 million hours about 2 minutes each. Few projects have published hour counts, so our estimates below the chart could be off by a factor of two or three."
+ },
+ "projects": {
+  "_note": "Working hours that went into famous projects. Sources were read on 2026-12-22. Only Wikipedia, the Qin wall, the pyramid floor and the 2008 Linux kernel have a published labour total; every other total is this project's arithmetic from workforce, duration or cost. hours = person_years x hours_per_year. low and high are judgement, not error bars.",
+  "world_population_today": 8300000000.0,
+  "projects": [
+   {
+    "id": "apollo",
+    "name": "Apollo programme",
+    "when": "1961-1972",
+    "person_years": 1500000,
+    "hours_per_year": 2000,
+    "low": 2000000000.0,
+    "high": 4000000000.0,
+    "basis": "NASA plus contractors employed 47,000 (1960) rising to 412,000 (1965) and falling to 218,000 (1969); summed over 1960-1969 that is about 2.4 million person-years for all of NASA. Apollo took about 60% of the budget at its peak, so about 1.5 million person-years.",
+    "sources": [
+     "Levine, Managing NASA in the Apollo Era, NASA SP-4102, https://www.nasa.gov/wp-content/uploads/2023/03/sp-4102.pdf",
+     "NASA SP-350, https://www.nasa.gov/wp-content/uploads/static/history/SP-350/ch-1-7.html"
+    ],
+    "note": "We applied Apollo’s 60% of NASA’s budget to annual NASA and contractor headcounts across the 1960s to estimate 1.5 million person-years."
+   },
+   {
+    "id": "panama",
+    "name": "Panama Canal",
+    "when": "US construction, 1904-1914",
+    "person_years": 250000,
+    "hours_per_year": 3000,
+    "low": 600000000.0,
+    "high": 900000000.0,
+    "basis": "The Canal Authority lists the largest workforce of each year, from 3,500 (1904) to 39,962 (1913). The yearly maxima sum to about 300,000 person-years; the averages were lower, so 250,000. Ten-hour days, six days a week. The French attempt of 1881-1889 is not counted.",
+    "sources": [
+     "Panama Canal Authority, https://pancanal.com/en/work-force/",
+     "Smithsonian Libraries, https://www.sil.si.edu/Exhibitions/Make-the-Dirt-Fly/zonelife.html"
+    ],
+    "note": "We used annual workforce figures for 1904 to 1914 and ten-hour days six days a week, excluding the earlier French attempt."
+   },
+   {
+    "id": "manhattan",
+    "name": "Manhattan Project",
+    "when": "1942-1945",
+    "person_years": 200000,
+    "hours_per_year": 2750,
+    "low": 400000000.0,
+    "high": 800000000.0,
+    "basis": "Employment peaked at 125,310 in mid-1944 and about 485,000 people were hired up to August 1945, with a turnover of 17% a month. No source gives the average workforce; 60,000 over 3.3 years is assumed, which gives 200,000 person-years. A 55-hour week is assumed.",
+    "sources": [
+     "Wellerstein, Restricted Data, https://blog.nuclearsecrecy.com/2013/11/01/many-people-worked-manhattan-project/"
+    ],
+    "note": "We assumed an average workforce to estimate 200,000 person-years because no source gives an average alongside the 1944 peak of 125,000 workers."
+   },
+   {
+    "id": "iss",
+    "name": "International Space Station",
+    "when": "1984-2026",
+    "person_years": 250000,
+    "hours_per_year": 2000,
+    "low": 300000000.0,
+    "high": 1000000000.0,
+    "basis": "A bound from cost only. The whole programme cost 100 to 150 billion US dollars. If half of it paid for labour at 250,000 dollars per person-year, that is 200,000 to 300,000 person-years. One designer's estimate is that about 100,000 people worked on it.",
+    "sources": [
+     "ESA, https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/International_Space_Station/How_much_does_it_cost",
+     "NASA OIG IG-22-005, https://oig.nasa.gov/docs/IG-22-005.pdf"
+    ],
+    "note": "We estimated 250,000 person-years solely from the cost of 100 to 150 billion dollars."
+   },
+   {
+    "id": "pyramid",
+    "name": "Great Pyramid of Giza",
+    "when": "about 2560 BCE",
+    "person_years": 140000,
+    "hours_per_year": 3000,
+    "low": 200000000.0,
+    "high": 1500000000.0,
+    "basis": "Smil: lifting the stone alone needs 5.3 million man-days, about 18,000 person-years, and fewer than 7,000 workers with support staff over 20 years, so up to 140,000 person-years. Smith's engineering study: an average of 14,567 workers over 10 years, about 146,000. The Egyptologists' 20,000 to 30,000 workers over 20 years would give 500,000. 300 days of 10 hours.",
+    "sources": [
+     "Smil, IEEE Spectrum, https://spectrum.ieee.org/how-many-people-did-it-take-to-build-the-great-pyramid",
+     "https://en.wikipedia.org/wiki/Egyptian_pyramid_construction_techniques"
+    ],
+    "note": "We calculated 140,000 person-years from engineering estimates of 7,000 to 15,000 workers over 10 to 20 years."
+   },
+   {
+    "id": "wikipedia",
+    "name": "Wikipedia, all languages",
+    "when": "2001-2026",
+    "person_years": 150000,
+    "hours_per_year": 2000,
+    "low": 250000000.0,
+    "high": 450000000.0,
+    "basis": "Geiger and Halfaker measured 102.7 million hours of editing up to April 2012, over 1.29 billion edits: 4.8 minutes per edit. About 2.5 billion more edits were made up to late 2026 (Wikimedia statistics), which adds about 200 million hours at the same rate. Only time inside editing sessions counts, so this is a lower bound.",
+    "sources": [
+     "Geiger & Halfaker 2013, https://stuartgeiger.com/cscw13-labor-hours.pdf",
+     "https://en.wikipedia.org/wiki/Wikipedia:Statistics"
+    ],
+    "note": "Editing sessions totalled 103 million hours through 2012, and we used later edit counts to estimate the rest, excluding reading time."
+   },
+   {
+    "id": "linux",
+    "name": "Linux kernel",
+    "when": "1991-2026",
+    "person_years": 40000,
+    "hours_per_year": 2000,
+    "low": 30000000.0,
+    "high": 120000000.0,
+    "basis": "A model, not a measurement. The Linux Foundation estimated 7,500 person-years for the kernel of 2008 (6.8 million lines) with the COCOMO cost model. The kernel now has about 40 million lines, six times more; scaled by lines that is about 40,000 person-years.",
+    "sources": [
+     "Linux Foundation 2008, https://www.linuxfoundation.org/press-release/linux-foundation-publishes-study-estimating-the-value-of-linux/"
+    ],
+    "note": "We scaled a software cost model to today’s 40 million lines of code to estimate 40,000 person-years."
+   },
+   {
+    "id": "lhc",
+    "name": "Large Hadron Collider",
+    "when": "1994-2008",
+    "person_years": 30000,
+    "hours_per_year": 2000,
+    "low": 20000000.0,
+    "high": 120000000.0,
+    "basis": "A bound from cost only. The machine and its detectors cost about 5.8 billion Swiss francs. At 150,000 francs per person-year, all of it as labour would be 39,000 person-years and a third of it 13,000. Physicists paid by their home institutes are not in that cost, so 30,000 is taken.",
+    "sources": [
+     "CERN, https://home.cern/science/accelerators/large-hadron-collider"
+    ],
+    "note": "We estimated 30,000 person-years from the cost of about 5.8 billion Swiss francs."
+   },
+   {
+    "id": "qinwall",
+    "name": "Great Wall of China",
+    "when": "Qin section only, 214-212 BCE",
+    "person_years": 20000,
+    "hours_per_year": 3000,
+    "low": 40000000.0,
+    "high": 200000000.0,
+    "basis": "Nobody has totalled the labour of the whole Great Wall. For the Qin walls alone, a 2025 study estimates 5.5 million person-days for the walls and 0.57 million for the beacon towers, read here from a news report and not from the paper. That is about 20,000 person-years. The people who carried the food are not counted.",
+    "sources": [
+     "Li, Fontana, Bevan & Li 2025, J. Archaeol. Sci. 181:106313, via https://www.eldiario.es/spin/defensa-china-perdicion-gran-muralla-debilito-imperio-alzo-pm_1_12505408.amp.html"
+    ],
+    "note": "A 2025 estimate covers only the Qin walls and excludes the people who carried food."
+   },
+   {
+    "id": "chartres",
+    "name": "Chartres Cathedral",
+    "when": "1194-1260",
+    "person_years": 10000,
+    "hours_per_year": 2500,
+    "low": 10000000.0,
+    "high": 50000000.0,
+    "basis": "About 300 men worked on site in the peak years (John James, read on secondary pages), over 66 years of seasonal campaigns. 300 men for 66 years is an upper bound of 20,000 person-years; half of it is taken.",
+    "sources": [
+     "https://www.catholicworldreport.com/2025/06/06/the-glory-of-chartres/",
+     "https://www.medievalists.net/2013/11/the-contractors-of-chartres-revisited/"
+    ],
+    "note": "We halved the upper estimate of about 300 men working seasonally for 66 years because only peak years reached that workforce."
+   },
+   {
+    "id": "hgp",
+    "name": "Human Genome Project",
+    "when": "1990-2003",
+    "person_years": 10000,
+    "hours_per_year": 2000,
+    "low": 10000000.0,
+    "high": 30000000.0,
+    "basis": "A bound from cost only. US funding was about 2.7 billion dollars. At 150,000 to 250,000 dollars per person-year, with a third to all of it as labour, that is 5,000 to 15,000 person-years.",
+    "sources": [
+     "NHGRI, https://www.genome.gov/about-genomics/fact-sheets/Sequencing-Human-Genome-cost"
+    ],
+    "note": "We estimated 10,000 person-years solely from US funding of 2.7 billion dollars."
+   },
+   {
+    "id": "oed",
+    "name": "Oxford English Dictionary",
+    "when": "first edition, 1857-1928",
+    "person_years": 1500,
+    "hours_per_year": 2000,
+    "low": 2000000.0,
+    "high": 6000000.0,
+    "basis": "Four editors with about six assistants each at the end, over 49 years from 1879: at most about 1,400 person-years of paid staff. Volunteers sent in 5 million quotations; reading them alone, at a minute each, would take one person 32 years.",
+    "sources": [
+     "Examining the OED, https://oed.hertford.ox.ac.uk/quotations/oed1-quotation-collection/early-progress/",
+     "https://blog.oup.com/2017/03/making-oxford-english-dictionary/"
+    ],
+    "note": "We counted about 28 editors and assistants over 49 years plus the work of volunteers who sent 5 million quotations."
+   }
+  ]
  }
 };
