@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Human experience in hours</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f9; --surface: #ffffff; --ink: #191919; --ink2: #666666;
+  --grid: #e7e7e7; --axis: #c2c2c2; --border: rgba(11,11,11,0.10);
+  --bar: #257de0; --wash: rgba(37,125,224,0.10); --warn: #dc3c3d;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink2: #9c9c9c;
+    --grid: #303030; --axis: #474747; --border: rgba(255,255,255,0.10);
+    --bar: #338ced; --wash: rgba(51,140,237,0.14); --warn: #eb6263;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink);
+  font: 17px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 56px 20px 96px; }
+h1 { font-size: 2.1rem; line-height: 1.15; margin: 0 0 14px; text-align: center; }
+h2 { font-size: 1.35rem; margin: 0 0 8px; }
+p { margin: 0 0 14px; }
+.lede { color: var(--ink2); text-align: center; max-width: 34em; margin: 0 auto 28px; }
+.hero { text-align: center; margin: 8px 0 12px; }
+.hero .num { font-size: clamp(2.6rem, 9vw, 4.6rem); font-weight: 650; line-height: 1.05; letter-spacing: -0.02em; }
+.hero .unit { font-size: 1.25rem; font-weight: 600; }
+.hero .sub { color: var(--ink2); font-size: 0.95rem; margin-top: 8px; }
+section { background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  padding: 26px 26px 22px; margin-top: 22px; }
+.controls { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 22px 0 0;
+  font-size: 0.9rem; color: var(--ink2); flex-wrap: wrap; }
+.seg { display: inline-flex; border: 1px solid var(--axis); border-radius: 8px; overflow: hidden; }
+.seg button { font: inherit; color: var(--ink); background: transparent; border: 0; padding: 5px 14px; cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--axis); }
+.seg button[aria-pressed="true"] { background: var(--wash); font-weight: 600; }
+button.plain { font: inherit; font-size: 0.9rem; color: var(--ink); background: transparent;
+  border: 1px solid var(--axis); border-radius: 8px; padding: 5px 14px; cursor: pointer; }
+
+/* bar charts */
+.bars { margin: 18px 0 4px; display: grid; grid-template-columns: max-content 1fr; column-gap: 14px; row-gap: 2px; align-items: center; }
+.bars .name { font-size: 0.92rem; text-align: right; max-width: 15em; }
+.bars .track { position: relative; height: 30px; display: flex; align-items: center; border-left: 1px solid var(--axis); cursor: default; }
+.bars .bar { height: 20px; background: var(--bar); border-radius: 0 4px 4px 0; min-width: 1px; transition: width .25s; }
+.bars .val { font-size: 0.88rem; color: var(--ink); margin-left: 8px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bars .track:hover { background: var(--wash); }
+@media (max-width: 560px) { .bars { grid-template-columns: 1fr; } .bars .name { text-align: left; margin-top: 6px; max-width: none; } }
+
+/* tiles */
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 18px 0 6px; }
+@media (max-width: 560px) { .tiles { grid-template-columns: 1fr; } }
+.tile { border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+.tile .label { font-size: 0.9rem; color: var(--ink2); }
+.tile .value { font-size: 1.9rem; font-weight: 650; line-height: 1.2; }
+.tile .more { font-size: 0.85rem; color: var(--ink2); }
+
+#tip { position: fixed; pointer-events: none; background: var(--surface); color: var(--ink);
+  border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; font-size: 0.85rem;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.14); display: none; z-index: 5; max-width: 260px; }
+#tip b { display: block; }
+
+/* inputs */
+details { margin-top: 12px; border-top: 1px solid var(--grid); padding-top: 10px; }
+summary { cursor: pointer; font-weight: 600; }
+table { border-collapse: collapse; width: 100%; font-size: 0.85rem; margin: 10px 0 6px; }
+th, td { padding: 3px 6px; text-align: right; border-bottom: 1px solid var(--grid); font-variant-numeric: tabular-nums; }
+th:first-child, td:first-child { text-align: left; }
+th { color: var(--ink2); font-weight: 500; }
+td input { width: 4.6em; font: inherit; text-align: right; color: var(--ink); background: transparent;
+  border: 1px solid var(--axis); border-radius: 5px; padding: 2px 4px; }
+.bad { color: var(--warn); font-weight: 600; }
+.src { font-size: 0.8rem; color: var(--ink2); margin: 4px 0 10px; }
+.tablewrap { overflow-x: auto; }
+footer { color: var(--ink2); font-size: 0.82rem; text-align: center; margin-top: 30px; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="t-title"></h1>
+  <p class="lede" id="t-lede"></p>
+  <div class="hero">
+    <div class="num" id="hero-num"></div>
+    <div class="unit">million billion hours</div>
+    <div class="sub" id="hero-sub"></div>
+  </div>
+  <div class="controls">
+    <span>Population estimate</span>
+    <span class="seg" id="scenario">
+      <button data-s="low">Low</button><button data-s="central">Central</button><button data-s="high">High</button>
+    </span>
+  </div>
+
+  <section><h2 id="t-when_heading"></h2><p id="t-when_text"></p><div class="bars" id="c-when"></div></section>
+  <section><h2 id="t-what_heading"></h2><p id="t-what_text"></p><div class="bars" id="c-what"></div></section>
+  <section><h2 id="t-feel_heading"></h2><p id="t-feel_text"></p><div class="tiles" id="c-feel"></div></section>
+  <section><h2 id="t-ages_heading"></h2><p id="t-ages_text"></p><div class="bars" id="c-ages"></div></section>
+  <section><h2 id="t-method_heading"></h2><p id="t-method_text"></p></section>
+  <section>
+    <h2 id="t-tinker_heading"></h2><p id="t-tinker_text"></p>
+    <button class="plain" id="reset">Reset all inputs</button>
+    <div id="inputs"></div>
+  </section>
+  <footer>All values are rough estimates. Population: Our World in Data (HYDE, Gapminder, UN).</footer>
+</main>
+<div id="tip"></div>
+
+<script src="data.js"></script>
+<script>
+const D = window.DATA;
+let A = structuredClone(D.assumptions);
+let scenario = "central";
+const HPY = D.hours_per_year;
+const $ = id => document.getElementById(id);
+const ERA_NAMES = {forager: "Foragers", agrarian: "Farmers", industrial: "Industrialising world, 1800-1950", modern: "Modern world, 1950-2026"};
+const CLASS_NAMES = {infant: "Infants (0-2)", child: "Children (3-12)", adult: "Age 13 and over"};
+const overlayNames = () => Object.keys(A.overlays).filter(k => !k.startsWith("_"));
+
+for (const [k, v] of Object.entries(D.text)) { const el = $("t-" + k); if (el) el.textContent = v; }
+document.title = D.text.title;
+
+function compute(sc) {
+  const py = D.person_years[sc];
+  const act = {}, stage = {}, over = {}, period = {};
+  let total = 0;
+  for (const [p, years] of Object.entries(py)) {
+    period[p] = years * HPY; total += years * HPY;
+    for (const [era, w] of Object.entries(A.periods[p])) {
+      const e = A.eras[era];
+      const psum = e.age_proportions.reduce((a, b) => a + b, 0) || 1;
+      A.stages.forEach((s, i) => {
+        const days = years * w * e.age_proportions[i] / psum * 365.2425;
+        stage[s] = (stage[s] || 0) + days * 24;
+        const b = e.budget_hours_per_day[A.stage_budget_class[i]];
+        const bsum = Object.values(b).reduce((a, x) => a + x, 0) || 24;
+        for (const [a, h] of Object.entries(b)) act[a] = (act[a] || 0) + days * h * 24 / bsum;
+        for (const o of overlayNames()) over[o] = (over[o] || 0) + days * A.overlays[o].minutes_per_day[i] / 60;
+      });
+    }
+  }
+  return {total, act, stage, over, period};
+}
+
+const pct = x => x >= 0.1 ? (x * 100).toFixed(0) + "%" : x >= 0.01 ? (x * 100).toFixed(1) + "%" : (x * 100).toFixed(2) + "%";
+function years(h) {
+  const y = h / HPY;
+  return y >= 1e12 ? (y / 1e12).toFixed(1) + " trillion person-years"
+       : y >= 1e9 ? (y / 1e9).toFixed(y >= 1e10 ? 0 : 1) + " billion person-years"
+       : (y / 1e6).toFixed(0) + " million person-years";
+}
+const mb = h => (h / 1e15).toFixed(h >= 1e16 ? 0 : h >= 1e15 ? 1 : 2);
+
+function bars(id, rows, total) {
+  const max = Math.max(...rows.map(r => r[1]));
+  const el = $(id); el.innerHTML = "";
+  for (const [name, h] of rows) {
+    const n = document.createElement("div"); n.className = "name"; n.textContent = name;
+    const t = document.createElement("div"); t.className = "track";
+    t.innerHTML = `<div class="bar" style="width:${(h / max * 82).toFixed(2)}%"></div><span class="val">${pct(h / total)}</span>`;
+    t.dataset.tip = `<b>${name}</b>${pct(h / total)} of human experience<br>${mb(h)} million billion hours<br>${years(h)}`;
+    el.append(n, t);
+  }
+}
+
+function render() {
+  const r = compute(scenario), lo = compute("low"), hi = compute("high");
+  $("hero-num").textContent = mb(r.total);
+  $("hero-sub").textContent = `${years(r.total)} since humans appeared · range ${mb(lo.total)} to ${mb(hi.total)} million billion hours`;
+  document.querySelectorAll("#scenario button").forEach(b => b.setAttribute("aria-pressed", b.dataset.s === scenario));
+  bars("c-when", Object.entries(r.period), r.total);
+  bars("c-what", Object.entries(r.act).sort((a, b) => b[1] - a[1]), r.total);
+  bars("c-ages", A.stages.map(s => [s, r.stage[s]]), r.total);
+  $("c-feel").innerHTML = overlayNames().map(o => {
+    const p = r.over[o] / r.total, k = A.overlays[o].range;
+    return `<div class="tile"><div class="label">${o}</div><div class="value">${pct(p)}</div>
+      <div class="more">${years(r.over[o])}<br>range ${pct(p / k)} to ${pct(p * k)}</div></div>`;
+  }).join("");
+}
+
+/* ---------- inputs ---------- */
+function num(path, v, step) {
+  return `<input type="number" min="0" step="${step}" value="${v}" data-path='${JSON.stringify(path)}'>`;
+}
+function buildInputs() {
+  let h = "";
+  const acts = [...new Set(Object.values(A.eras).flatMap(e => Object.values(e.budget_hours_per_day).flatMap(Object.keys)))];
+  for (const [era, e] of Object.entries(A.eras)) {
+    h += `<details><summary>${ERA_NAMES[era]}</summary><div class="tablewrap">
+      <table><tr><th>Hours per day</th>${Object.keys(CLASS_NAMES).map(c => `<th>${CLASS_NAMES[c]}</th>`).join("")}</tr>`;
+    for (const a of acts) {
+      h += `<tr><td>${a}</td>` + Object.keys(CLASS_NAMES).map(c =>
+        `<td>${num(["eras", era, "budget_hours_per_day", c, a], e.budget_hours_per_day[c][a] ?? 0, 0.1)}</td>`).join("") + "</tr>";
+    }
+    h += `<tr><td>Total of the day</td>${Object.keys(CLASS_NAMES).map(c => `<td data-daysum="${era}|${c}"></td>`).join("")}</tr></table>
+      <table><tr><th>Proportion of people</th>${A.stages.map(s => `<th>${s}</th>`).join("")}<th>Total</th></tr><tr><td></td>` +
+      e.age_proportions.map((p, i) => `<td>${num(["eras", era, "age_proportions", i], p, 0.005)}</td>`).join("") +
+      `<td data-agesum="${era}"></td></tr></table></div><p class="src">${e._source}</p></details>`;
+  }
+  h += `<details><summary>Crying, laughing and sex</summary><div class="tablewrap">
+    <table><tr><th>Minutes per day</th>${A.stages.map(s => `<th>${s}</th>`).join("")}</tr>`;
+  for (const o of overlayNames())
+    h += `<tr><td>${o}</td>` + A.overlays[o].minutes_per_day.map((m, i) =>
+      `<td>${num(["overlays", o, "minutes_per_day", i], m, 0.1)}</td>`).join("") + "</tr>";
+  h += "</table></div>" + overlayNames().map(o => `<p class="src"><b>${o}.</b> ${A.overlays[o]._source}</p>`).join("") + "</details>";
+  $("inputs").innerHTML = h;
+  sums();
+}
+function sums() {
+  document.querySelectorAll("[data-daysum]").forEach(td => {
+    const [era, c] = td.dataset.daysum.split("|");
+    const s = Object.values(A.eras[era].budget_hours_per_day[c]).reduce((a, b) => a + b, 0);
+    const ok = Math.abs(s - 24) < 0.005;
+    td.textContent = s.toFixed(1) + " h" + (ok ? "" : " (not 24, rescaled)"); td.className = ok ? "" : "bad";
+  });
+  document.querySelectorAll("[data-agesum]").forEach(td => {
+    const s = A.eras[td.dataset.agesum].age_proportions.reduce((a, b) => a + b, 0);
+    const ok = Math.abs(s - 1) < 0.0005;
+    td.textContent = s.toFixed(3) + (ok ? "" : " (not 1, rescaled)"); td.className = ok ? "" : "bad";
+  });
+}
+$("inputs").addEventListener("input", ev => {
+  const p = ev.target.dataset.path; if (!p) return;
+  const path = JSON.parse(p); let o = A;
+  for (const k of path.slice(0, -1)) o = o[k];
+  o[path.at(-1)] = Math.max(0, parseFloat(ev.target.value) || 0);
+  sums(); render();
+});
+$("reset").onclick = () => { A = structuredClone(D.assumptions); buildInputs(); render(); };
+$("scenario").onclick = ev => { if (ev.target.dataset.s) { scenario = ev.target.dataset.s; render(); } };
+
+/* tooltip */
+const tip = $("tip");
+document.addEventListener("mousemove", ev => {
+  const t = ev.target.closest("[data-tip]");
+  if (!t) { tip.style.display = "none"; return; }
+  tip.innerHTML = t.dataset.tip; tip.style.display = "block";
+  const w = tip.offsetWidth;
+  tip.style.left = Math.min(ev.clientX + 14, innerWidth - w - 8) + "px";
+  tip.style.top = (ev.clientY + 14) + "px";
+});
+
+buildInputs(); render();
+</script>
+</body>
+</html>
