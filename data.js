@@ -295,7 +295,11 @@ window.DATA = {
   "tinker_heading": "Try your own estimates",
   "tinker_text": "We guessed several of the inputs. You can change any of them in the full list below and watch the page update.",
   "projects_heading": "What it took",
-  "projects_text": "Apollo took about 3 billion hours, a thousand times the roughly 3 million we spent on the first Oxford English Dictionary. Even Apollo accounts for less than one part in five million of our total, which counts all 24 hours of each day. Wikipedia, the Manhattan Project, the Great Pyramid, the Panama Canal and the International Space Station each took between 300 and 750 million hours. For the 8.3 billion of us alive today, Apollo equals about 22 minutes each and Wikipedia’s 300 million hours about 2 minutes each. Few projects have published hour counts, so our estimates below the chart could be off by a factor of two or three."
+  "projects_text": "Apollo took about 3 billion hours, a thousand times the roughly 3 million we spent on the first Oxford English Dictionary. Even Apollo accounts for less than one part in five million of our total, which counts all 24 hours of each day. Wikipedia, the Manhattan Project, the Great Pyramid, the Panama Canal and the International Space Station each took between 300 and 750 million hours. For the 8.3 billion of us alive today, Apollo equals about 22 minutes each and Wikipedia’s 300 million hours about 2 minutes each. Few projects have published hour counts, so our estimates below the chart could be off by a factor of two or three.",
+  "whole_heading": "Pregnancy, television and war",
+  "science_heading": "How long we have done research",
+  "whole_text": "Pregnancy accounts for 3.3% of human experience, more than everything else on this chart combined. In 76 years, we’ve spent three times as long watching television as we’ve spent serving in armies throughout history. In 30 years, we’ve also spent more time online than we’ve ever spent as soldiers. Below the chart, we show how we multiplied the number of people by the time each spent. Most estimates could be off by a factor of 1.5 to 2.",
+  "science_text": "We’ve spent about 1 in every 29,000 hours of human experience doing research. Those of us alive today live 620 billion hours between us in 3 days. Because the number of researchers grows by about 4% a year, we’ve done half of all research since 2009. We’ve spent about 380 times as long watching television as we’ve spent doing research. We spent 5 billion hours writing grant proposals, more than the 3 billion we spent on the Apollo programme. We spent almost as long reviewing papers as we spent on Apollo."
  },
  "projects": {
   "_note": "Working hours that went into famous projects. Sources were read on 2026-12-22. Only Wikipedia, the Qin wall, the pyramid floor and the 2008 Linux kernel have a published labour total; every other total is this project's arithmetic from workforce, duration or cost. hours = person_years x hours_per_year. low and high are judgement, not error bars.",
@@ -475,6 +479,202 @@ window.DATA = {
      "https://blog.oup.com/2017/03/making-oxford-english-dictionary/"
     ],
     "note": "We counted about 28 editors and assistants over 49 years plus the work of volunteers who sent 5 million quotations."
+   }
+  ]
+ },
+ "whole": {
+  "_note": "Person-years of human experience spent in each activity or state. low and high divide and multiply by a factor of judgement.",
+  "total_person_years": 2046712514096.486,
+  "activities": [
+   {
+    "id": "pregnant",
+    "name": "Being pregnant",
+    "when": "all of history",
+    "person_years": 67500000000.0,
+    "low": 51923076923.07692,
+    "high": 87750000000.0,
+    "proportion": 0.03297971724660981,
+    "basis": "Between 71 billion births (our population curve divided by a life expectancy of 26 years before 1800) and 117 billion (Population Reference Bureau); 90 billion taken, times nine months. Pregnancies that did not end in a birth are not counted.",
+    "sources": [
+     "Kaneda & Haub, PRB 2022, https://www.prb.org/articles/how-many-people-have-ever-lived-on-earth/"
+    ],
+    "note": "We multiplied 90 billion births by nine months, with estimates of total births ranging from 71 billion to 117 billion."
+   },
+   {
+    "id": "tv",
+    "name": "Watching television",
+    "when": "since 1950",
+    "person_years": 26994632836.91193,
+    "low": 17996421891.27462,
+    "high": 40491949255.3679,
+    "proportion": 0.013189264564998575,
+    "basis": "The world had 81 television sets per 1,000 people in 1970 and 240 in 1997 (UNESCO); 1.4 billion households, 79% of all, had one in 2012 (ITU). With about four people per set, access rises from 12% of humanity in 1960 to 80% today. People with a set watch 2.7 hours a day: the measured world average was 3:17 in 2012 and 2:19 in 2024 (Eurodata, Mediametrie).",
+    "sources": [
+     "UNESCO Statistical Yearbook 1999 via https://gsociology.icaap.org/report/tech1sum.html",
+     "ITU 2013, https://www.itu.int/net/pressoffice/press_releases/2013/62.aspx",
+     "Zenith Media Consumption Forecasts 2016"
+    ],
+    "note": "We assumed 2.7 hours of daily viewing per person with a television at home, starting in 1950."
+   },
+   {
+    "id": "internet",
+    "name": "Using the internet",
+    "when": "since 1995",
+    "person_years": 12435958333.333334,
+    "low": 8290638888.888889,
+    "high": 18653937500.0,
+    "proportion": 0.006076065029984508,
+    "basis": "Internet users rose from 1.0 billion in 2005 to 6.0 billion in 2025 (ITU): 80 billion user-years in all. Hours a day per user are assumed to rise from 1 before 2005 to 5 since 2021. Users aged 16 to 64 report 6.6 hours (DataReportal), which is too high for all ages; the average person in 71 countries was online 1.8 hours a day in 2015 (Zenith). Television watched online is counted here too.",
+    "sources": [
+     "Our World in Data, https://ourworldindata.org/grapher/number-of-internet-users",
+     "DataReportal Digital 2025, https://datareportal.com/reports/digital-2025-global-overview-report"
+    ],
+    "note": "We assumed daily internet use rose from 1 to 5 hours per user between 1995 and 2025."
+   },
+   {
+    "id": "soldier",
+    "name": "Serving as a soldier",
+    "when": "since 3000 BCE",
+    "person_years": 8563931573.626984,
+    "low": 4281965786.813492,
+    "high": 17127863147.253967,
+    "proportion": 0.004184237656556031,
+    "basis": "Armies today hold 27 million people, 0.33% of humanity (World Bank). The Roman army was about 0.7% of the empire, and France in 1705 about 2%. 0.5% of everyone alive since 3000 BCE is assumed, plus 60 million mobilised for 2.5 years in the First World War and 127 million for 3 years in the Second. The lengths of service are assumptions.",
+    "sources": [
+     "World Bank MS.MIL.TOTL.P1, https://api.worldbank.org/v2/country/WLD/indicator/MS.MIL.TOTL.P1?format=json",
+     "https://en.wikipedia.org/wiki/Size_of_the_Roman_army"
+    ],
+    "note": "We assumed 0.5% of people served at any time since 3000 BCE and added service in both world wars."
+   },
+   {
+    "id": "reading",
+    "name": "Reading for pleasure",
+    "when": "since writing began",
+    "person_years": 3084036551.4309444,
+    "low": 1542018275.7154722,
+    "high": 6168073102.861889,
+    "proportion": 0.0015068244954726244,
+    "basis": "12% of adults could read in 1820, 21% in 1900, 36% in 1950 and 88% today (Our World in Data); 3% is assumed before 1500. Adults are 65% of people. Americans read for pleasure 0.27 hours a day (American Time Use Survey 2025); 0.3 is applied to every literate adult in history, which is a guess.",
+    "sources": [
+     "Our World in Data, https://ourworldindata.org/literacy",
+     "BLS, https://www.bls.gov/ted/2026/americans-age-15-and-over-read-for-an-average-of-16-minutes-per-day-in-2025.htm"
+    ],
+    "note": "We assumed 0.3 hours a day per literate adult, using literacy rates of 12% in 1820 and 88% today."
+   },
+   {
+    "id": "games",
+    "name": "Playing video games",
+    "when": "since 1980",
+    "person_years": 1222968301.8816266,
+    "low": 611484150.9408133,
+    "high": 2445936603.763253,
+    "proportion": 0.0005975281303351495,
+    "basis": "The world had 2.3 billion players in 2018 and 3.6 billion in 2025 (Newzoo), where a player is anyone who played in the last six months. Before 2018 the count is a guess; 52 billion player-years in all. Weekly adult players report 6 to 8.5 hours a week (Limelight); 4 hours is taken for all players.",
+    "sources": [
+     "Newzoo via https://wccftech.com/newzoo-global-games-market-consoles-lead-growth-nintendo-switch-2/amp",
+     "Limelight 2020 via https://www.businesswirechina.com/en/news/43025.html"
+    ],
+    "note": "We assumed each player spends 4 hours a week playing, with 3.6 billion players today."
+   },
+   {
+    "id": "prison",
+    "name": "Being in prison",
+    "when": "since 1800",
+    "person_years": 681379113.9436492,
+    "low": 454252742.6290994,
+    "high": 1022068670.9154737,
+    "proportion": 0.0003329139335645493,
+    "basis": "11.5 million people are in prison today, 140 per 100,000 (World Prison Population List 2024). That rate is applied since 1950, and a third of it to 1800-1950, which is a guess. Earlier captivity and slavery are not counted.",
+    "sources": [
+     "World Prison Population List, 14th edition, https://icpr.org.uk/node/379"
+    ],
+    "note": "We counted only time in prison since 1800, using today’s prison population of 11.5 million as a guide."
+   }
+  ]
+ },
+ "science": {
+  "_note": "Working hours devoted to research. low and high divide and multiply by a factor of judgement.",
+  "researchers_now": 12439405.96685006,
+  "researcher_years": 310985149.1712515,
+  "half_done_since": 2009.1713204860014,
+  "proportion_of_human_experience": 3.466730021770773e-05,
+  "days_of_everyone_today": 3.122340855133047,
+  "items": [
+   {
+    "id": "research",
+    "name": "All research",
+    "when": "since about 1700",
+    "hours": 621970298342.5029,
+    "low": 414646865561.66864,
+    "high": 932955447513.7544,
+    "proportion_of_research": 1.0,
+    "basis": "The world had 8.85 million full-time researchers in 2018 (UNESCO), growing 3.9% a year. Papers have grown 4.1% a year since the 1600s. With 4% a year throughout, there are 12 million researchers now and 311 million researcher-years in all, at 2,000 hours each. The same curve gives 0.58 million researchers in 1950, when the United States alone had 0.16 million. Most researchers work in companies.",
+    "sources": [
+     "UNESCO Science Report 2021, https://www.unesco.org/reports/science/2021/en/statistics",
+     "Bornmann, Haunschild & Mutz 2021, https://arxiv.org/abs/2012.07675"
+    ],
+    "note": "We multiplied 310 million researcher-years by 2,000 working hours each."
+   },
+   {
+    "id": "phd",
+    "name": "Doing a PhD",
+    "when": "since about 1810",
+    "hours": 69250000000.0,
+    "low": 34625000000.0,
+    "high": 138500000000.0,
+    "proportion_of_research": 0.1113397218236068,
+    "basis": "About 277,000 doctorates are awarded a year; this figure is from a weak source, and the United States awards 58,000 (NSF). At 4% growth that is 7 million doctorates ever. Five years each is assumed. This time is part of all research.",
+    "sources": [
+     "NSF Survey of Earned Doctorates, https://ncses.nsf.gov/pubs/nsf25300",
+     "https://worldpopulationreview.com/country-rankings/doctorates-awarded-by-country"
+    ],
+    "note": "We used a rough count of 7 million doctorates and assumed five years of work for each."
+   },
+   {
+    "id": "papers",
+    "name": "Writing papers",
+    "when": "since 1665",
+    "hours": 12000000000.0,
+    "low": 4800000000.0,
+    "high": 30000000000.0,
+    "proportion_of_research": 0.019293525803368686,
+    "basis": "The count of scholarly articles passed 50 million in 2009 (Jinha). Since then 3 to 6 million appear a year, and OpenAlex lists 177 million articles in all; 120 million is taken. No study of the hours needed to write one was found. 100 hours of writing per paper, for all authors together, is a guess.",
+    "sources": [
+     "Jinha 2010, https://ruor.uottawa.ca/items/9d29a6b1-432a-4f1d-96b4-bb283ad58644/full",
+     "OpenAlex, https://api.openalex.org/works?filter=type:article",
+     "NSB 2023, https://ncses.nsf.gov/pubs/nsb202333/publication-output-by-region-country-or-economy-and-by-scientific-field"
+    ],
+    "note": "We guessed 100 hours for each of 120 million papers because we found no study measuring writing time."
+   },
+   {
+    "id": "grants",
+    "name": "Writing grant proposals",
+    "when": "since about 1950",
+    "hours": 5000000000.0,
+    "low": 2000000000.0,
+    "high": 12500000000.0,
+    "proportion_of_research": 0.008038969084736952,
+    "basis": "A proposal takes 171 hours in the United States (von Hippel & von Hippel 2015) and 38 working days in Australia (Herbert et al. 2013); 200 hours is taken. Three funders receive 410,000 proposals a year: China's NSFC 317,000, the NIH 52,000, the NSF 38,000. One million a year worldwide is a guess. At 4% growth that is 25 million proposals ever.",
+    "sources": [
+     "von Hippel & von Hippel 2015, https://pmc.ncbi.nlm.nih.gov/articles/PMC4349454",
+     "Herbert et al. 2013, https://pmc.ncbi.nlm.nih.gov/articles/PMC3664356/"
+    ],
+    "note": "We allowed 200 hours per proposal, but we could only guess at the worldwide total of 25 million proposals."
+   },
+   {
+    "id": "review",
+    "name": "Reviewing papers",
+    "when": "since about 1970",
+    "hours": 2500000000.0,
+    "low": 1250000000.0,
+    "high": 5000000000.0,
+    "proportion_of_research": 0.004019484542368476,
+    "basis": "Reviewers spent 130.8 million hours on 4.70 million articles in 2020 (Aczel et al. 2021), 28 hours per published article; Publons counted 68.5 million hours in 2018. 25 hours is applied to the 100 million articles published since 1970, when review by outside referees became the rule.",
+    "sources": [
+     "Aczel, Szaszi & Holcombe 2021, https://pmc.ncbi.nlm.nih.gov/articles/PMC8591820",
+     "Publons 2018, https://clarivate.com/news/publons-release-inaugural-global-state-of-peer-review-report/"
+    ],
+    "note": "We applied 25 hours of review per published article, close to the 28 hours measured in 2020."
    }
   ]
  }

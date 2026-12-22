@@ -117,8 +117,12 @@ td.txt, th.txt { text-align: left; }
   <section><h2 id="t-what_heading"></h2><p id="t-what_text"></p><div class="bars" id="c-what"></div></section>
   <section><h2 id="t-feel_heading"></h2><p id="t-feel_text"></p><div class="tiles" id="c-feel"></div></section>
   <section><h2 id="t-ages_heading"></h2><p id="t-ages_text"></p><div class="bars" id="c-ages"></div></section>
+  <section><h2 id="t-whole_heading"></h2><p id="t-whole_text"></p><div class="dots" id="c-whole"></div>
+    <details><summary>The arithmetic for each activity</summary><div class="tablewrap" id="whole-table"></div></details></section>
   <section><h2 id="t-projects_heading"></h2><p id="t-projects_text"></p><div class="dots" id="c-projects"></div>
     <details><summary>The arithmetic for each project</summary><div class="tablewrap" id="projects-table"></div></details></section>
+  <section><h2 id="t-science_heading"></h2><p id="t-science_text"></p><div class="dots" id="c-science"></div>
+    <details><summary>The arithmetic for research</summary><div class="tablewrap" id="science-table"></div></details></section>
   <section><h2 id="t-method_heading"></h2><p id="t-method_text"></p></section>
   <section>
     <h2 id="t-tinker_heading"></h2><p id="t-tinker_text"></p>
@@ -263,38 +267,67 @@ document.addEventListener("mousemove", ev => {
   tip.style.top = (ev.clientY + 14) + "px";
 });
 
-/* ---------- projects: dot plot on a log scale ---------- */
-function hoursShort(h) {
-  return h >= 1e9 ? (h / 1e9).toFixed(h >= 1e10 ? 0 : 1).replace(/\.0$/, "") + " billion h" : (h / 1e6).toFixed(0) + " million h";
+/* ---------- dot plots on a log scale ---------- */
+function big(v) {            // 3,000,000 -> "3 million", 6.2e11 -> "620 billion"
+  const [d, w] = v >= 1e12 ? [1e12, "trillion"] : v >= 1e9 ? [1e9, "billion"] : [1e6, "million"];
+  const x = v / d;
+  return (x >= 100 ? Math.round(x / 10) * 10 : x >= 10 ? x.toFixed(0) : x.toFixed(1).replace(/\.0$/, "")) + " " + w;
 }
-function renderProjects() {
-  const P = D.projects, lo = 6, hi = 10;
-  const x = h => ((Math.log10(h) - lo) / (hi - lo) * 100).toFixed(2) + "%";
-  const total = compute("central").total;
-  const rows = P.projects.map(p => ({...p, hours: p.person_years * p.hours_per_year})).sort((a, b) => b.hours - a.hours);
-  const grid = [6, 7, 8, 9, 10].map(e => `<div class="gl" style="left:${x(10 ** e)}"></div>`).join("");
-  let html = "";
-  for (const p of rows) {
-    const mins = p.hours / P.world_population_today * 60;
-    const minsTxt = mins >= 1 ? mins.toFixed(0) + " minutes" : (mins * 60).toFixed(0) + " seconds";
-    const tip = `<b>${p.name}</b>${hoursShort(p.hours)} (range ${hoursShort(p.low)} to ${hoursShort(p.high)})<br>` +
-      `${p.person_years.toLocaleString("en-GB")} person-years of work<br>${minsTxt} of everyone's time today<br>` +
-      `1 part in ${Math.round(total / p.hours / (total / p.hours >= 1e9 ? 1e9 : 1e6)).toLocaleString("en-GB")} ${total / p.hours >= 1e9 ? "billion" : "million"} of human experience<br><br>${p.note}`;
-    html += `<div class="row" data-tip="${tip.replace(/"/g, "&quot;")}"><div class="name">${p.name}<div class="when">${p.when}</div></div>
-      <div class="plot">${grid}<div class="range" style="left:${x(p.low)};width:calc(${x(p.high)} - ${x(p.low)})"></div><div class="dot" style="left:${x(p.hours)}"></div></div>
-      <div class="val">${hoursShort(p.hours)}</div></div>`;
-  }
-  html += `<div class="axisrow"><div></div><div class="plot">` +
-    [[6, "1 million"], [7, "10 million"], [8, "100 million"], [9, "1 billion"], [10, "10 billion"]]
-      .map(([e, t]) => `<span class="tick" style="left:${x(10 ** e)}">${t}</span>`).join("") + `</div><div></div></div>
-    <p class="legend">Working hours, on a scale where each step is ten times the last. The dot is our estimate and the line its plausible range.</p>`;
-  $("c-projects").innerHTML = html;
-  $("projects-table").innerHTML = `<table><tr><th class="txt">Project</th><th>Person-years</th><th>Hours a year</th><th>Hours</th><th class="txt">How</th></tr>` +
-    rows.map(p => `<tr><td class="txt">${p.name}</td><td>${p.person_years.toLocaleString("en-GB")}</td><td>${p.hours_per_year.toLocaleString("en-GB")}</td>
-      <td>${hoursShort(p.hours).replace(" h", "")}</td><td class="txt">${p.basis}<br><span class="src">${p.sources.map(s => s.replace(/(https?:\/\/\S+)/, '<a href="$1">link</a>')).join(" · ")}</span></td></tr>`).join("") + "</table>";
+const hoursShort = h => big(h) + " h";
+const links = src => src.map(s => s.replace(/(https?:\/\/\S+)/, '<a href="$1">link</a>')).join(" · ");
+function partIn(x) { return x >= 1e9 ? Math.round(x / 1e9).toLocaleString("en-GB") + " billion" : x >= 1e6 ? Math.round(x / 1e6).toLocaleString("en-GB") + " million" : Math.round(x / 1000).toLocaleString("en-GB") + ",000"; }
+
+// rows: {name, when, x, low, high, label, tip}; lo and hi are powers of ten
+function dotPlot(id, rows, lo, hi, ticks, legend) {
+  const x = v => ((Math.log10(v) - lo) / (hi - lo) * 100).toFixed(2) + "%";
+  const grid = ticks.map(([e]) => `<div class="gl" style="left:${x(10 ** e)}"></div>`).join("");
+  $(id).innerHTML = rows.map(r => `<div class="row" data-tip="${r.tip.replace(/"/g, "&quot;")}"><div class="name">${r.name}<div class="when">${r.when}</div></div>
+      <div class="plot">${grid}<div class="range" style="left:${x(r.low)};width:calc(${x(r.high)} - ${x(r.low)})"></div><div class="dot" style="left:${x(r.x)}"></div></div>
+      <div class="val">${r.label}</div></div>`).join("") +
+    `<div class="axisrow"><div></div><div class="plot">` + ticks.map(([e, t]) => `<span class="tick" style="left:${x(10 ** e)}">${t}</span>`).join("") +
+    `</div><div></div></div><p class="legend">${legend}</p>`;
+}
+function table(id, head, rows) {
+  $(id).innerHTML = `<table><tr>${head.map((t, i) => `<th class="${i == 0 || i == head.length - 1 ? "txt" : ""}">${t}</th>`).join("")}</tr>` +
+    rows.map(r => `<tr>${r.map((c, i) => `<td class="${i == 0 || i == r.length - 1 ? "txt" : ""}">${c}</td>`).join("")}</tr>`).join("") + "</table>";
 }
 
-buildInputs(); render(); renderProjects();
+function renderExtras() {
+  const total = compute("central").total;
+  const today = D.projects.world_population_today;
+
+  /* famous projects, in working hours */
+  const P = D.projects.projects.map(p => ({...p, hours: p.person_years * p.hours_per_year})).sort((a, b) => b.hours - a.hours);
+  dotPlot("c-projects", P.map(p => {
+    const mins = p.hours / today * 60;
+    return {name: p.name, when: p.when, x: p.hours, low: p.low, high: p.high, label: hoursShort(p.hours),
+      tip: `<b>${p.name}</b>${hoursShort(p.hours)} (range ${hoursShort(p.low)} to ${hoursShort(p.high)})<br>${p.person_years.toLocaleString("en-GB")} person-years of work<br>` +
+        `${mins >= 1 ? mins.toFixed(0) + " minutes" : (mins * 60).toFixed(0) + " seconds"} of everyone's time today<br>1 part in ${partIn(total / p.hours)} of human experience<br><br>${p.note}`};
+  }), 6, 10, [[6, "1M"], [7, "10M"], [8, "100M"], [9, "1B"], [10, "10B"]],
+    "Working hours, on a scale where each step is ten times the last (M million, B billion). The dot is our estimate and the line its plausible range.");
+  table("projects-table", ["Project", "Person-years", "Hours a year", "Hours", "How"],
+    P.map(p => [p.name, p.person_years.toLocaleString("en-GB"), p.hours_per_year.toLocaleString("en-GB"), big(p.hours), `${p.basis}<br><span class="src">${links(p.sources)}</span>`]));
+
+  /* whole activities, in person-years of experience */
+  const W = D.whole.activities;
+  dotPlot("c-whole", W.map(a => ({name: a.name, when: a.when, x: a.person_years, low: a.low, high: a.high, label: pct(a.proportion),
+    tip: `<b>${a.name}</b>${pct(a.proportion)} of human experience<br>${big(a.person_years)} person-years (range ${big(a.low)} to ${big(a.high)})<br>${hoursShort(a.person_years * HPY)}<br><br>${a.note}`})),
+    8, 11, [[8, "100M"], [9, "1B"], [10, "10B"], [11, "100B"]],
+    "Person-years, on a scale where each step is ten times the last (M million, B billion). The label is the proportion of all human experience. The dot is our estimate and the line its plausible range.");
+  table("whole-table", ["Activity", "Person-years", "Proportion", "How"],
+    W.map(a => [a.name, big(a.person_years), pct(a.proportion), `${a.basis}<br><span class="src">${links(a.sources)}</span>`]));
+
+  /* research, in working hours */
+  const S = D.science.items;
+  dotPlot("c-science", S.map(a => ({name: a.name, when: a.when, x: a.hours, low: a.low, high: a.high, label: hoursShort(a.hours),
+    tip: `<b>${a.name}</b>${hoursShort(a.hours)} (range ${hoursShort(a.low)} to ${hoursShort(a.high)})<br>${a.id == "research" ? "" : pct(a.proportion_of_research) + " of all research<br>"}1 part in ${partIn(total / a.hours)} of human experience<br><br>${a.note}`})),
+    9, 12, [[9, "1B"], [10, "10B"], [11, "100B"], [12, "1T"]],
+    "Working hours, on a scale where each step is ten times the last (B billion, T trillion). The four lower rows are parts of all research.");
+  table("science-table", ["Item", "Hours", "Proportion of research", "How"],
+    S.map(a => [a.name, big(a.hours), pct(a.proportion_of_research), `${a.basis}<br><span class="src">${links(a.sources)}</span>`]));
+}
+
+buildInputs(); render(); renderExtras();
 </script>
 </body>
 </html>
