@@ -366,8 +366,10 @@ function renderTimeline() {
     svg += `<path d="M${AX} ${i.y} L${AX + 14} ${L[k]} L146 ${L[k]}" fill="none" stroke="var(--axis)" stroke-width="1"/>`;
   });
   items.forEach((i, k) => {
-    svg += `<circle cx="${AX}" cy="${i.y}" r="5" fill="var(--bar)" stroke="var(--surface)" stroke-width="2"/>`;
-    const tip = `<b>${i.name}</b>${i.date_label}<br>${pct(i.proportion)} of human experience lived before it<br>${big(i.person_years_before)} person-years<br>` +
+    svg += i.source === "early"
+      ? `<circle cx="${AX}" cy="${i.y}" r="4" fill="var(--surface)" stroke="var(--bar)" stroke-width="2"/>`
+      : `<circle cx="${AX}" cy="${i.y}" r="5" fill="var(--bar)" stroke="var(--surface)" stroke-width="2"/>`;
+    const tip = `<b>${i.name}</b>${i.date_label}${i.evidence ? ", " + i.evidence : ""}<br>${pct(i.proportion)} of human experience lived before it<br>${big(i.person_years_before)} person-years<br>` +
       `range ${pct(i.low)} to ${pct(i.high)}, by population estimate`;
     html += `<div class="lab" style="top:${L[k]}px" data-tip="${tip.replace(/"/g, "&quot;")}">${i.name} <span>${pct(i.proportion)} · ${i.date_label}</span></div>`;
   });
