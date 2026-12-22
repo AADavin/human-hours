@@ -299,7 +299,10 @@ window.DATA = {
   "whole_heading": "Pregnancy, television and war",
   "science_heading": "How long we have done research",
   "whole_text": "Pregnancy accounts for 3.3% of human experience, more than everything else on this chart combined. In 76 years, we’ve spent three times as long watching television as we’ve spent serving in armies throughout history. In 30 years, we’ve also spent more time online than we’ve ever spent as soldiers. Below the chart, we show how we multiplied the number of people by the time each spent. Most estimates could be off by a factor of 1.5 to 2.",
-  "science_text": "We’ve spent about 1 in every 29,000 hours of human experience doing research. Those of us alive today live 620 billion hours between us in 3 days. Because the number of researchers grows by about 4% a year, we’ve done half of all research since 2009. We’ve spent about 380 times as long watching television as we’ve spent doing research. We spent 5 billion hours writing grant proposals, more than the 3 billion we spent on the Apollo programme. We spent almost as long reviewing papers as we spent on Apollo."
+  "science_text": "We’ve spent about 1 in every 29,000 hours of human experience doing research. Those of us alive today live 620 billion hours between us in 3 days. Because the number of researchers grows by about 4% a year, we’ve done half of all research since 2009. We’ve spent about 380 times as long watching television as we’ve spent doing research. We spent 5 billion hours writing grant proposals, more than the 3 billion we spent on the Apollo programme. We spent almost as long reviewing papers as we spent on Apollo.",
+  "timeline_heading": "Inventions and human experience",
+  "timeline_text": "We estimate that we lived 59% of all human experience before the printing press appeared in the 1430s. Different population estimates put that proportion between 47% and 71%. Of the 30 inventions, 23 appeared between the steam engine and the personal computer. That period accounts for less than a fifth of all human experience. Since the personal computer appeared, we’ve lived 16% of all human experience. We lived just as much in the 290,000 years before farming.",
+  "timeline_caption": "The axis shows the proportion of all human experience we had lived before each invention appeared. We used the first 30 inventions a panel chose for The Atlantic’s 2013 list, “The 50 Greatest Breakthroughs Since the Wheel”. It shows experience lived before an invention, not effort spent on it."
  },
  "projects": {
   "_note": "Working hours that went into famous projects. Sources were read on 2026-12-22. Only Wikipedia, the Qin wall, the pyramid floor and the 2008 Linux kernel have a published labour total; every other total is this project's arithmetic from workforce, duration or cost. hours = person_years x hours_per_year. low and high are judgement, not error bars.",
@@ -675,6 +678,339 @@ window.DATA = {
      "Publons 2018, https://clarivate.com/news/publons-release-inaugural-global-state-of-peer-review-report/"
     ],
     "note": "We applied 25 hours of review per published article, close to the 28 hours measured in 2020."
+   }
+  ]
+ },
+ "timeline": {
+  "total_person_years": 2046713602439.7415,
+  "items": [
+   {
+    "year": -500.0,
+    "name": "Alphabetization",
+    "date_label": "1st millennium BCE",
+    "person_years_before": 654829113888.08,
+    "proportion": 0.31994174129077213,
+    "low": 0.19780016007487639,
+    "high": 0.4773069032049025
+   },
+   {
+    "year": 150.0,
+    "name": "Paper",
+    "date_label": "2nd century",
+    "person_years_before": 787205128643.3948,
+    "proportion": 0.38461909262977667,
+    "low": 0.24643557385632,
+    "high": 0.555752461095912
+   },
+   {
+    "year": 950.0,
+    "name": "Gunpowder",
+    "date_label": "10th century",
+    "person_years_before": 998317021047.9957,
+    "proportion": 0.48776586028351654,
+    "low": 0.35893374119825283,
+    "high": 0.6368600675906614
+   },
+   {
+    "year": 1150.0,
+    "name": "Compass",
+    "date_label": "12th century",
+    "person_years_before": 1070730976676.8523,
+    "proportion": 0.5231464604527523,
+    "low": 0.3975219855905372,
+    "high": 0.6646809665034389
+   },
+   {
+    "year": 1250.0,
+    "name": "Optical lenses",
+    "date_label": "13th century",
+    "person_years_before": 1114733710940.576,
+    "proportion": 0.5446456747108053,
+    "low": 0.4209703423189009,
+    "high": 0.6815864871479848
+   },
+   {
+    "year": 1435.0,
+    "name": "Printing press",
+    "date_label": "1430s",
+    "person_years_before": 1198158940823.6343,
+    "proportion": 0.5854062529292786,
+    "low": 0.46542631950249097,
+    "high": 0.7136378350849408
+   },
+   {
+    "year": 1450.0,
+    "name": "Mechanized clock",
+    "date_label": "15th century",
+    "person_years_before": 1205166642249.2073,
+    "proportion": 0.5888301327614249,
+    "low": 0.46916061205549175,
+    "high": 0.7163301414405145
+   },
+   {
+    "year": 1712.0,
+    "name": "Steam engine",
+    "date_label": "1712",
+    "person_years_before": 1343320946329.2168,
+    "proportion": 0.6563306877561861,
+    "low": 0.5428635198535887,
+    "high": 0.7693627963671255
+   },
+   {
+    "year": 1750.0,
+    "name": "Moldboard plow",
+    "date_label": "18th century",
+    "person_years_before": 1369533965563.5532,
+    "proportion": 0.669138058168485,
+    "low": 0.5584437790698402,
+    "high": 0.7786234400639277
+   },
+   {
+    "year": 1757.0,
+    "name": "Sextant",
+    "date_label": "1757",
+    "person_years_before": 1374906439068.091,
+    "proportion": 0.6717629850259279,
+    "low": 0.5618434794943756,
+    "high": 0.7804294961046508
+   },
+   {
+    "year": 1796.0,
+    "name": "Vaccination",
+    "date_label": "1796",
+    "person_years_before": 1408798046752.7734,
+    "proportion": 0.6883220227165372,
+    "low": 0.583290083732904,
+    "high": 0.7918227850128307
+   },
+   {
+    "year": 1825.0,
+    "name": "Photography",
+    "date_label": "early 19th century",
+    "person_years_before": 1438938651517.673,
+    "proportion": 0.7030483648530097,
+    "low": 0.6023630538887239,
+    "high": 0.8019551051184056
+   },
+   {
+    "year": 1837.0,
+    "name": "Telegraph",
+    "date_label": "1837",
+    "person_years_before": 1452805682415.5037,
+    "proportion": 0.7098236317400332,
+    "low": 0.6111381089523888,
+    "high": 0.8066167632724698
+   },
+   {
+    "year": 1850.0,
+    "name": "Sanitation systems",
+    "date_label": "mid-19th century",
+    "person_years_before": 1468839494503.868,
+    "proportion": 0.7176575622270596,
+    "low": 0.6212843028270895,
+    "high": 0.8120068248806938
+   },
+   {
+    "year": 1855.0,
+    "name": "Refrigeration",
+    "date_label": "1850s",
+    "person_years_before": 1475295791262.1025,
+    "proportion": 0.7208120322762831,
+    "low": 0.625369846443332,
+    "high": 0.8141772280946068
+   },
+   {
+    "year": 1855.0,
+    "name": "Industrial steelmaking",
+    "date_label": "1850s",
+    "person_years_before": 1475295791262.1025,
+    "proportion": 0.7208120322762831,
+    "low": 0.625369846443332,
+    "high": 0.8141772280946068
+   },
+   {
+    "year": 1876.0,
+    "name": "Telephone",
+    "date_label": "1876",
+    "person_years_before": 1504196267520.1895,
+    "proportion": 0.7349324623274817,
+    "low": 0.6436580634668138,
+    "high": 0.8238926561337786
+   },
+   {
+    "year": 1880.0,
+    "name": "Electricity",
+    "date_label": "late 19th century",
+    "person_years_before": 1510044163086.874,
+    "proportion": 0.7377896747678121,
+    "low": 0.6473586109006735,
+    "high": 0.8258585340678081
+   },
+   {
+    "year": 1880.0,
+    "name": "Internal combustion engine",
+    "date_label": "late 19th century",
+    "person_years_before": 1510044163086.874,
+    "proportion": 0.7377896747678121,
+    "low": 0.6473586109006735,
+    "high": 0.8258585340678081
+   },
+   {
+    "year": 1880.0,
+    "name": "Automobile",
+    "date_label": "late 19th century",
+    "person_years_before": 1510044163086.874,
+    "proportion": 0.7377896747678121,
+    "low": 0.6473586109006735,
+    "high": 0.8258585340678081
+   },
+   {
+    "year": 1903.0,
+    "name": "Airplane",
+    "date_label": "1903",
+    "person_years_before": 1545997799632.3013,
+    "proportion": 0.7553561953120492,
+    "low": 0.6701100666917236,
+    "high": 0.8379450120027832
+   },
+   {
+    "year": 1906.0,
+    "name": "Radio",
+    "date_label": "1906",
+    "person_years_before": 1551064653368.7656,
+    "proportion": 0.7578317999742865,
+    "low": 0.6733163709730509,
+    "high": 0.8396483283226259
+   },
+   {
+    "year": 1918.0,
+    "name": "Nitrogen fixation",
+    "date_label": "1918",
+    "person_years_before": 1572561086656.0046,
+    "proportion": 0.768334702413404,
+    "low": 0.6869193107196864,
+    "high": 0.8468747507814113
+   },
+   {
+    "year": 1928.0,
+    "name": "Penicillin",
+    "date_label": "1928",
+    "person_years_before": 1592041622475.1804,
+    "proportion": 0.7778526612504167,
+    "low": 0.6992465908521412,
+    "high": 0.8534234921317464
+   },
+   {
+    "year": 1939.0,
+    "name": "Nuclear fission",
+    "date_label": "1939",
+    "person_years_before": 1615668406661.3176,
+    "proportion": 0.7893964278809671,
+    "low": 0.714197616326752,
+    "high": 0.8613660713303585
+   },
+   {
+    "year": 1950.0,
+    "name": "Semiconductor electronics",
+    "date_label": "mid-20th century",
+    "person_years_before": 1641860117780.9421,
+    "proportion": 0.80219338740105,
+    "low": 0.7307717271785759,
+    "high": 0.8701708980167107
+   },
+   {
+    "year": 1950.0,
+    "name": "Green revolution",
+    "date_label": "mid-20th century",
+    "person_years_before": 1641860117780.9421,
+    "proportion": 0.80219338740105,
+    "low": 0.7307717271785759,
+    "high": 0.8701708980167107
+   },
+   {
+    "year": 1960.0,
+    "name": "Birth control pill",
+    "date_label": "1960",
+    "person_years_before": 1669320175561.5105,
+    "proportion": 0.8156100460619565,
+    "low": 0.7486163119050832,
+    "high": 0.8791735620532103
+   },
+   {
+    "year": 1965.0,
+    "name": "Internet",
+    "date_label": "1960s",
+    "person_years_before": 1685189825359.9915,
+    "proportion": 0.8233637688004793,
+    "low": 0.7591871666444374,
+    "high": 0.8842543957934125
+   },
+   {
+    "year": 1975.0,
+    "name": "Personal computer",
+    "date_label": "1970s",
+    "person_years_before": 1722113142846.1575,
+    "proportion": 0.8414040639556747,
+    "low": 0.783781976901604,
+    "high": 0.8960757806170314
+   }
+  ],
+  "ticks": [
+   {
+    "year": -100000,
+    "proportion": 0.04692569604434253
+   },
+   {
+    "year": -50000,
+    "proportion": 0.09434272133857012
+   },
+   {
+    "year": -10000,
+    "proportion": 0.1626630818539451
+   },
+   {
+    "year": -3000,
+    "proportion": 0.21504044288759488
+   },
+   {
+    "year": -1000,
+    "proportion": 0.28724427860312046
+   },
+   {
+    "year": 1,
+    "proportion": 0.3674541651733668
+   },
+   {
+    "year": 1000,
+    "proportion": 0.4955916419804274
+   },
+   {
+    "year": 1500,
+    "proportion": 0.6007323648610018
+   },
+   {
+    "year": 1800,
+    "proportion": 0.6902230360942234
+   },
+   {
+    "year": 1900,
+    "proportion": 0.7529411922322073
+   },
+   {
+    "year": 1950,
+    "proportion": 0.80219338740105
+   },
+   {
+    "year": 1980,
+    "proportion": 0.8517807243713862
+   },
+   {
+    "year": 2000,
+    "proportion": 0.9036389000989787
+   },
+   {
+    "year": 2020,
+    "proportion": 0.9722052557402232
    }
   ]
  }

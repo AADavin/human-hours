@@ -95,6 +95,15 @@ footer { color: var(--ink2); font-size: 0.82rem; text-align: center; margin-top:
 .dots .legend { color: var(--ink2); font-size: 0.8rem; margin: 10px 0 0; }
 @media (max-width: 560px) { .dots .row, .dots .axisrow { grid-template-columns: 7.5em 1fr 5.5em; column-gap: 8px; } .dots .name { font-size: 0.8rem; } }
 td.txt, th.txt { text-align: left; }
+
+/* vertical timeline on an axis of cumulative human experience */
+.tl { position: relative; margin: 22px 0 8px; }
+.tl svg { position: absolute; left: 0; top: 0; overflow: visible; }
+.tl .tick { position: absolute; left: 0; width: 92px; text-align: right; font-size: 0.78rem; color: var(--ink2); transform: translateY(-50%); white-space: nowrap; }
+.tl .tick b { color: var(--ink); font-weight: 600; }
+.tl .lab { position: absolute; left: 150px; right: 0; font-size: 0.9rem; transform: translateY(-50%); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 1px 4px; border-radius: 4px; cursor: default; }
+.tl .lab:hover { background: var(--wash); }
+.tl .lab span { color: var(--ink2); font-size: 0.8rem; }
 </style>
 </head>
 <body>
@@ -123,6 +132,8 @@ td.txt, th.txt { text-align: left; }
     <details><summary>The arithmetic for each project</summary><div class="tablewrap" id="projects-table"></div></details></section>
   <section><h2 id="t-science_heading"></h2><p id="t-science_text"></p><div class="dots" id="c-science"></div>
     <details><summary>The arithmetic for research</summary><div class="tablewrap" id="science-table"></div></details></section>
+  <section><h2 id="t-timeline_heading"></h2><p id="t-timeline_text"></p><div class="tl" id="c-timeline"></div>
+    <p class="src" id="t-timeline_caption"></p></section>
   <section><h2 id="t-method_heading"></h2><p id="t-method_text"></p></section>
   <section>
     <h2 id="t-tinker_heading"></h2><p id="t-tinker_text"></p>
@@ -327,7 +338,45 @@ function renderExtras() {
     S.map(a => [a.name, big(a.hours), pct(a.proportion_of_research), `${a.basis}<br><span class="src">${links(a.sources)}</span>`]));
 }
 
-buildInputs(); render(); renderExtras();
+/* ---------- invention timeline ---------- */
+function renderTimeline() {
+  const T = D.timeline, H = 2400, PAD = 14, AX = 112, GAP = 22;
+  const y = p => PAD + p * (H - 2 * PAD);
+  const items = T.items.map(i => ({...i, y: y(i.proportion)}));
+  // spread the labels: push overlapping neighbours apart until none overlap
+  const L = items.map(i => i.y);
+  for (let k = 0; k < 400; k++) {
+    let moved = false;
+    for (let i = 1; i < L.length; i++) {
+      const d = GAP - (L[i] - L[i - 1]);
+      if (d > 0.01) { L[i - 1] -= d / 2; L[i] += d / 2; moved = true; }
+    }
+    if (!moved) break;
+  }
+  const yearLabel = t => t < 0 ? (t > -10000 ? String(-t) : (-t).toLocaleString("en-GB")) + " BCE" : t === 1 ? "year 1" : String(t);
+  let svg = `<svg width="150" height="${H}" aria-hidden="true">
+    <line x1="${AX}" y1="${y(0)}" x2="${AX}" y2="${y(1)}" stroke="var(--axis)" stroke-width="2" stroke-linecap="round"/>`;
+  let html = "";
+  const ticks = [{year: null, proportion: 0, text: "<b>300,000 years ago</b>"}, ...T.ticks.map(t => ({...t, text: yearLabel(t.year)})), {year: null, proportion: 1, text: "<b>today</b>"}];
+  for (const t of ticks) {
+    svg += `<line x1="${AX - 7}" y1="${y(t.proportion)}" x2="${AX}" y2="${y(t.proportion)}" stroke="var(--axis)" stroke-width="1"/>`;
+    html += `<div class="tick" style="top:${y(t.proportion)}px">${t.text}</div>`;
+  }
+  items.forEach((i, k) => {
+    svg += `<path d="M${AX} ${i.y} L${AX + 14} ${L[k]} L146 ${L[k]}" fill="none" stroke="var(--axis)" stroke-width="1"/>`;
+  });
+  items.forEach((i, k) => {
+    svg += `<circle cx="${AX}" cy="${i.y}" r="5" fill="var(--bar)" stroke="var(--surface)" stroke-width="2"/>`;
+    const tip = `<b>${i.name}</b>${i.date_label}<br>${pct(i.proportion)} of human experience lived before it<br>${big(i.person_years_before)} person-years<br>` +
+      `range ${pct(i.low)} to ${pct(i.high)}, by population estimate`;
+    html += `<div class="lab" style="top:${L[k]}px" data-tip="${tip.replace(/"/g, "&quot;")}">${i.name} <span>${pct(i.proportion)} · ${i.date_label}</span></div>`;
+  });
+  const el = $("c-timeline");
+  el.style.height = H + "px";
+  el.innerHTML = svg + "</svg>" + html;
+}
+
+buildInputs(); render(); renderExtras(); renderTimeline();
 </script>
 </body>
 </html>
